@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phoenix Gaming Clan - Elite Gamers United</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .clan-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .gaming-glow {
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .tab-active {
+            background: #ffffff;
+            color: #1f2937;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
+            font-weight: 600;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .game-card {
+            background: linear-gradient(145deg, #1f2937, #374151);
+            border: 1px solid #4b5563;
+        }
+        
+        .meme-hover:hover {
+            transform: scale(1.05);
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(102, 126, 234, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(102, 126, 234, 0.6); }
+        }
+        
+        .pulse-animation {
+            animation: pulse-glow 2s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white font-inter">
+    <!-- Header mit Clan Banner -->
+    <header class="relative overflow-hidden">
+        <div class="w-full">
+            <!-- Intro GIF (wird beim ersten Laden angezeigt) -->
+            <img id="intro-gif" src="https://i.imgur.com/SBPT5iK.gif" alt="Lummerboys Intro" class="w-full h-auto object-cover">
+            <!-- Normales Banner (wird nach dem GIF angezeigt) -->
+            <img id="main-banner" src="https://i.imgur.com/WpTUptY.png" alt="Lummerboys Banner" class="w-full h-auto object-cover hidden">
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-gray-800 px-4 py-4 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-wrap justify-center space-x-2 md:space-x-4">
+                <button onclick="showTab('geschichte')" id="tab-geschichte" class="tab-button tab-active px-4 md:px-6 py-3 rounded-lg font-semibold transition-all duration-300 mb-2 md:mb-0">
+                    Geschichte
+                </button>
+                <button onclick="showTab('member')" id="tab-member" class="tab-button bg-gray-700 hover:bg-gray-600 px-4 md:px-6 py-3 rounded-lg font-semibold transition-all duration-300 mb-2 md:mb-0">
+                    Member
+                </button>
+                <button onclick="showTab('memes')" id="tab-memes" class="tab-button bg-gray-700 hover:bg-gray-600 px-4 md:px-6 py-3 rounded-lg font-semibold transition-all duration-300 mb-2 md:mb-0">
+                    Memes
+                </button>
+                <button onclick="showTab('spiele')" id="tab-spiele" class="tab-button bg-gray-700 hover:bg-gray-600 px-4 md:px-6 py-3 rounded-lg font-semibold transition-all duration-300 mb-2 md:mb-0">
+                    Spiele
+                </button>
+                <button onclick="showTab('events')" id="tab-events" class="tab-button bg-gray-700 hover:bg-gray-600 px-4 md:px-6 py-3 rounded-lg font-semibold transition-all duration-300 mb-2 md:mb-0">
+                    Events
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Content Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+        
+        <!-- Geschichte Tab -->
+        <div id="content-geschichte" class="tab-content">
+            <h2 class="text-3xl font-orbitron font-bold mb-8 text-center">Die Lummerboys Saga</h2>
+            <div class="space-y-8">
+                <div class="bg-gray-800 rounded-xl p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center mr-4 text-white font-bold">
+                            2024
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">Die Lummerboys Geschichte</h3>
+                            <p class="text-gray-400">Unsere Reise durch die Gaming-Welt</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-4">
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+                    </p>
+                    <p class="text-gray-300 mb-4">
+                        Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+                    </p>
+                    <p class="text-gray-300">
+                        Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Member Tab -->
+        <div id="content-member" class="tab-content hidden">
+            <h2 class="text-3xl font-orbitron font-bold mb-8 text-center">Unsere Teammember!</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="member-widget bg-gray-800 rounded-xl p-4 transition-all duration-300 hover:scale-105">
+                    <img src="https://steam-widget.com/widget/img?id=CptKiffKopf&gameList=TOP_GAMES_RECENT&gameListSize=3" width="350" class="w-full rounded-lg">
+                </div>
+                
+                <div class="member-widget bg-gray-800 rounded-xl p-4 transition-all duration-300 hover:scale-105">
+                    <img src="https://steam-widget.com/widget/img?id=DasSorgenkind&gameList=TOP_GAMES_RECENT&gameListSize=3" width="350" class="w-full rounded-lg">
+                </div>
+                
+                <div class="member-widget bg-gray-800 rounded-xl p-4 transition-all duration-300 hover:scale-105">
+                    <img src="https://steam-widget.com/widget/img?id=. 1&gameList=TOP_GAMES_RECENT&gameListSize=3" width="350" class="w-full rounded-lg">
+                </div>
+                
+                <div class="member-widget bg-gray-800 rounded-xl p-4 transition-all duration-300 hover:scale-105">
+                    <img src="https://steam-widget.com/widget/img?id=. 0&gameList=TOP_GAMES_RECENT&gameListSize=3" width="350" class="w-full rounded-lg">
+                </div>
+                
+                <div class="member-widget bg-gray-800 rounded-xl p-4 transition-all duration-300 hover:scale-105">
+                    <img src="https://steam-widget.com/widget/img?id=orlo1998&gameList=TOP_GAMES_RECENT&gameListSize=3" width="350" class="w-full rounded-lg">
+                </div>
+                
+                <div class="member-widget bg-gray-800 rounded-xl p-4 transition-all duration-300 hover:scale-105">
+                    <img src="https://steam-widget.com/widget/img?id=. 4&gameList=TOP_GAMES_RECENT&gameListSize=3" width="350" class="w-full rounded-lg">
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <a href="https://steamcommunity.com/id/CptKiffKopf/" target="_blank" class="inline-block bg-gray-600 hover:bg-gray-500 px-8 py-3 rounded-lg font-semibold transition-colors pulse-animation">
+                    Clan beitreten
+                </a>
+            </div>
+        </div>
+
+        <!-- Spiele Tab -->
+        <div id="content-spiele" class="tab-content hidden">
+            <h2 class="text-3xl font-orbitron font-bold mb-8 text-center">Unsere Gaming Arena</h2>
+            <div class="grid grid-cols-3 gap-6">
+                <div class="game-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative group cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">Battlefield 6 Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h3 class="text-2xl font-bold text-white text-center">Battlefield 6</h3>
+                    </div>
+                </div>
+                
+                <div class="game-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative group cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">League of Legends Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h3 class="text-2xl font-bold text-white text-center">League of Legends</h3>
+                    </div>
+                </div>
+                
+                <div class="game-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative group cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">World of Warcraft Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h3 class="text-2xl font-bold text-white text-center">World of Warcraft</h3>
+                    </div>
+                </div>
+                
+                <div class="game-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative group cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">Arma 3 Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h3 class="text-2xl font-bold text-white text-center">Arma 3</h3>
+                    </div>
+                </div>
+                
+                <div class="game-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative group cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">Grounded Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h3 class="text-2xl font-bold text-white text-center">Grounded</h3>
+                    </div>
+                </div>
+                
+                <div class="game-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative group cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">CS 2 Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <h3 class="text-2xl font-bold text-white text-center">CS 2</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Memes Tab -->
+        <div id="content-memes" class="tab-content hidden">
+            <h2 class="text-3xl font-orbitron font-bold mb-8 text-center">Video Playlists</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="video-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">Video Playlist Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+                        <h3 class="text-2xl font-bold text-white text-center">Arma 3</h3>
+                    </div>
+                </div>
+                
+                <div class="video-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">Video Playlist Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+                        <h3 class="text-2xl font-bold text-white text-center">Minecraft</h3>
+                    </div>
+                </div>
+                
+                <div class="video-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">Video Playlist Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+                        <h3 class="text-2xl font-bold text-white text-center">League of Legends</h3>
+                    </div>
+                </div>
+                
+                <div class="video-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">Video Playlist Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+                        <h3 class="text-2xl font-bold text-white text-center">Phasmophobia</h3>
+                    </div>
+                </div>
+                
+                <div class="video-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">Video Playlist Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+                        <h3 class="text-2xl font-bold text-white text-center opacity-0"></h3>
+                    </div>
+                </div>
+                
+                <div class="video-card rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 relative cursor-pointer">
+                    <div class="w-full h-48 bg-gray-700 flex items-center justify-center">
+                        <span class="text-gray-500 text-lg">Video Playlist Image</span>
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-70 flex items-center justify-center">
+                        <h3 class="text-2xl font-bold text-white text-center opacity-0"></h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Events Tab -->
+        <div id="content-events" class="tab-content hidden">
+            <h2 class="text-3xl font-orbitron font-bold mb-8 text-center">Event Kalender</h2>
+            
+            <!-- GitHub Pages Kalender Widget -->
+            <div class="bg-gray-800 rounded-xl p-6 shadow-lg">
+                <iframe src="https://jsmetronom.github.io/testwidget_w12/" 
+                        class="w-full h-screen rounded-lg border-0" 
+                        style="min-height: 800px;"
+                        title="Lummerboys Event Kalender">
+                </iframe>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 mt-16 py-8 px-4">
+        <div class="max-w-6xl mx-auto text-center">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="font-orbitron text-xl font-bold mb-2">Lummerboys Gaming Clan</h3>
+
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-blue-400 hover:text-blue-300 transition-colors">Discord</a>
+                    <a href="#" class="text-purple-400 hover:text-purple-300 transition-colors">Twitch</a>
+                    <a href="#" class="text-red-400 hover:text-red-300 transition-colors">YouTube</a>
+                    <a href="#" class="text-green-400 hover:text-green-300 transition-colors">Steam</a>
+                </div>
+            </div>
+            <div class="mt-6 pt-6 border-t border-gray-700 text-gray-500 text-sm">
+                <p>&copy; 2025 Lummerboys. Alle Rechte vorbehalten. | Made by CptKiffKopf</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Banner Animation beim ersten Laden
+        document.addEventListener('DOMContentLoaded', function() {
+            const introGif = document.getElementById('intro-gif');
+            const mainBanner = document.getElementById('main-banner');
+            
+            // Nach 3 Sekunden (geschätzte GIF-Dauer) zum normalen Banner wechseln
+            setTimeout(() => {
+                introGif.classList.add('hidden');
+                mainBanner.classList.remove('hidden');
+            }, 3000);
+        });
+
+        function showTab(tabName) {
+            // Alle Tab-Inhalte verstecken
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Alle Tab-Buttons zurücksetzen
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => {
+                button.classList.remove('tab-active');
+                button.classList.add('bg-gray-700', 'hover:bg-gray-600');
+            });
+            
+            // Gewählten Tab anzeigen
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            
+            // Gewählten Button aktivieren
+            const activeButton = document.getElementById(`tab-${tabName}`);
+            activeButton.classList.add('tab-active');
+            activeButton.classList.remove('bg-gray-700', 'hover:bg-gray-600');
+        }
+        
+        // Smooth Scroll für bessere UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Lazy Loading Simulation für bessere Performance
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Alle Karten für Animation vorbereiten
+        document.querySelectorAll('.member-card, .game-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+        
+        // Meme Interaction
+        document.querySelectorAll('.meme-hover').forEach(meme => {
+            meme.addEventListener('click', function() {
+                const likes = this.querySelector('span');
+                const currentLikes = parseInt(likes.textContent.replace('👍 ', ''));
+                likes.textContent = `👍 ${currentLikes + 1}`;
+                
+                // Visual Feedback
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+        
+        // Team Join Buttons
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Team beitreten') || button.textContent.includes('Clan beitreten')) {
+                button.addEventListener('click', function() {
+                    alert('Willkommen bei den Lummerboys! Ein Admin wird sich bald bei dir melden.');
+                });
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9720b479225a37cb',t:'MTc1NTY4MDQ3NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
